@@ -1,0 +1,182 @@
+:root {
+  --cream: #fff1e4;
+  --sage: #e5eee4;
+  --mint: #c0e1d2;
+  --pink: #ffd6dc;
+  --pink-line: #edbecb;
+  --rose: #cb7087;
+  --berry: #9c4259;
+  --ink: #4a2330;
+  --muted: #66384a;
+  --serif: Lora, Georgia, serif;
+  --sans: Inter, system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--cream);
+  color: var(--ink);
+  font: 16px/1.6 var(--sans);
+}
+
+a { color: var(--berry); }
+a:hover { color: #5a2536; }
+button { font-family: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--berry); outline-offset: 3px; }
+h1, h2, h3, p { margin: 0; }
+.wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 32px; }
+
+/* Header */
+.site-header { background: var(--sage); border-bottom: 1px solid var(--mint); }
+.site-header .wrap {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px 32px; padding-top: 12px; padding-bottom: 12px;
+}
+.brand {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px;
+  font: 600 20px var(--serif); color: var(--ink); text-decoration: none;
+}
+nav { display: flex; flex-wrap: wrap; gap: 8px; }
+nav a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px;
+  border: 1.5px solid var(--rose); border-radius: 4px; background: var(--mint);
+  color: var(--ink); font-size: 15px; font-weight: 500; text-decoration: none;
+}
+nav a[aria-current] { background: var(--berry); border-color: var(--berry); color: var(--cream); font-weight: 600; }
+nav a[aria-current]:hover { color: var(--cream); }
+
+/* Pages */
+main { flex: 1 1 auto; padding-top: 56px !important; padding-bottom: 72px !important; }
+main h1 { margin-bottom: 8px; font: 600 40px/1.15 var(--serif); }
+main h1:focus { outline: none; }
+.lede { margin-bottom: 40px; color: var(--muted); }
+
+/* Home */
+.intro { display: flex; flex-wrap: wrap; align-items: center; gap: 40px 64px; padding-top: 16px; }
+.intro-text { flex: 1 1 380px; min-width: 0; font-size: 18px; }
+.eyebrow { margin-bottom: 12px; font-size: 14px; letter-spacing: .08em; color: var(--muted); }
+.intro h1 { margin-bottom: 24px; font-size: 52px; line-height: 1.1; }
+.intro img {
+  flex: 0 1 340px; min-width: 240px; width: 340px; max-width: 100%;
+  aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; background: var(--mint);
+}
+
+/* Experience */
+.job { border-top: 1px solid var(--pink-line); }
+.job:last-child { border-bottom: 1px solid var(--pink-line); }
+.job > h2 { font: inherit; }
+.job-head {
+  width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 4px 24px; padding: 24px 0; border: 0; background: none; text-align: left; font-size: 15px;
+}
+.job-title { flex: 1 1 320px; min-width: 0; color: var(--muted); }
+.job-title strong { display: block; font: 600 20px/1.3 var(--serif); color: var(--ink); }
+.job-date { display: flex; align-items: center; gap: 16px; color: var(--muted); }
+.job-body { max-width: 760px; padding-bottom: 32px; }
+.job-body h3 { margin-bottom: 8px; font-size: 16px; font-weight: 600; }
+.job-body h3.has-note { margin-bottom: 4px; }
+.note { margin-bottom: 8px; font-size: 14px; color: var(--muted); }
+.job-body ul { margin: 0 0 24px; padding-left: 20px; }
+.job-body ul:last-child { margin-bottom: 0; }
+.chev {
+  flex: none; width: 18px; height: 18px; fill: none; stroke: var(--berry);
+  stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s;
+}
+[aria-expanded="true"] .chev { transform: rotate(180deg); }
+
+/* Education */
+.degree { display: flex; flex-wrap: wrap; gap: 4px 40px; padding: 28px 0; border-top: 1px solid var(--pink-line); }
+.degree:last-child { border-bottom: 1px solid var(--pink-line); }
+.degree time, .degree .years { flex: 0 0 220px; font-size: 15px; color: var(--muted); }
+.degree > div { flex: 1 1 420px; min-width: 0; font-size: 15px; }
+.degree h2 { margin-bottom: 2px; font: 600 20px/1.6 var(--serif); }
+.degree .school { margin-bottom: 4px; font-size: 16px; color: var(--muted); }
+
+/* Skills */
+.hint { margin-bottom: 20px; text-align: center; font-size: 14px; color: var(--muted); }
+.skills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.skills h2 { font: inherit; }
+.skill-head {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 14px 16px; border: 1.5px solid var(--rose); border-radius: 12px; background: var(--pink);
+  font: 600 18px/1.25 var(--serif); text-align: left; transition: transform .2s ease;
+}
+.skill-head:hover { transform: translateY(-2px); }
+.skills ul { margin: 0; padding: 0; list-style: none; }
+.skills li {
+  position: relative; margin-top: 16px; padding: 10px 12px; border: 1px solid var(--pink-line);
+  border-radius: 10px; background: #fff8f1; font: 15px/1.35 var(--serif); text-align: center; overflow-wrap: anywhere;
+}
+.skills li::before {
+  content: ''; position: absolute; left: 50%; top: -16px; width: 2px; height: 16px; margin-left: -1px; background: var(--rose);
+}
+.skills .green .skill-head { background: var(--sage); }
+.skills .green li { border-color: var(--mint); }
+
+/* Personal */
+.carousel { max-width: 780px; margin: 0 auto 40px; }
+.stage { position: relative; aspect-ratio: 4 / 3; border-radius: 4px; background: var(--sage); }
+.stage img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 4px;
+  opacity: 0; visibility: hidden; transition: opacity .7s ease, visibility .7s;
+}
+.stage img.on { opacity: 1; visibility: visible; }
+.arrow {
+  position: absolute; top: 50%; z-index: 2; width: 44px; height: 44px; margin-top: -22px; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  border: 0; border-radius: 50%; background: rgba(255, 241, 228, .88);
+}
+.arrow svg { width: 22px; height: 22px; fill: none; stroke: var(--berry); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.prev { left: 12px; }
+.next { right: 12px; }
+.dots {
+  position: absolute; left: 50%; bottom: 12px; z-index: 2; transform: translateX(-50%);
+  display: flex; padding: 0 10px; border-radius: 999px; background: rgba(255, 241, 228, .88);
+}
+.dots button {
+  position: relative; width: 28px; height: 40px; padding: 0; border: 0; background: none;
+  display: flex; align-items: center; justify-content: center;
+}
+.dots button::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--rose); }
+.dots button[aria-current]::before { width: 12px; height: 12px; background: var(--berry); }
+.tip {
+  position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); padding: 6px 10px; border-radius: 4px;
+  background: var(--ink); color: var(--cream); font-size: 13px; line-height: 1.3; white-space: nowrap;
+  opacity: 0; pointer-events: none; transition: opacity .15s ease;
+}
+.dots button:hover .tip, .dots button:focus-visible .tip { opacity: 1; }
+.caption { margin-top: 16px; color: var(--muted); }
+.about { margin-bottom: 16px; font-size: 18px; }
+
+/* Footer */
+.site-footer { background: var(--sage); border-top: 1px solid var(--mint); font-size: 15px; }
+.site-footer .wrap {
+  display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
+  gap: 20px 56px; padding-top: 36px; padding-bottom: 36px;
+}
+.site-footer h2 { margin-bottom: 4px; font: 600 20px/1.6 var(--serif); }
+.site-footer p { color: #5e3141; }
+.contact { display: flex; flex-wrap: wrap; gap: 12px 40px; }
+.contact span { display: block; font-size: 13px; color: #5e3141; }
+.contact a { display: block; padding: 4px 0; }
+
+@media (max-width: 760px) {
+  .wrap { padding-left: 20px; padding-right: 20px; }
+  .skills { grid-template-columns: minmax(0, 1fr); }
+  main { padding-top: 32px !important; }
+  .intro h1 { font-size: 42px; }
+  main h1 { font-size: 34px; }
+  .tip { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media print {
+  .site-header nav, .chev, .hint, .carousel { display: none; }
+  main > section[hidden], .job-body[hidden], .skills ul[hidden] { display: block !important; }
+  main > section { margin-bottom: 32px; }
+}
