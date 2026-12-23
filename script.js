@@ -50,6 +50,10 @@ slides.forEach((img, i) => {
   dot.append(tip);
   dot.addEventListener('click', () => showSlide(i));
   dots.append(dot);
+
+  const text = document.createElement('span');
+  text.textContent = img.dataset.caption;
+  caption.append(text);
 });
 
 function showSlide(i) {
@@ -59,7 +63,7 @@ function showSlide(i) {
     if (n === slide) dot.setAttribute('aria-current', 'true');
     else dot.removeAttribute('aria-current');
   });
-  caption.textContent = slides[slide].dataset.caption;
+  [...caption.children].forEach((text, n) => text.classList.toggle('on', n === slide));
 }
 document.querySelector('.prev').addEventListener('click', () => showSlide(slide - 1));
 document.querySelector('.next').addEventListener('click', () => showSlide(slide + 1));

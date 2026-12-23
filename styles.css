@@ -151,7 +151,10 @@ main h1:focus { outline: none; }
   opacity: 0; pointer-events: none; transition: opacity .15s ease;
 }
 .dots button:hover .tip, .dots button:focus-visible .tip { opacity: 1; }
-.caption { margin-top: 16px; color: var(--muted); }
+/* All captions share one grid cell, so the space below never changes height. */
+.caption { display: grid; margin-top: 16px; color: var(--muted); }
+.caption span { grid-area: 1 / 1; visibility: hidden; }
+.caption span.on { visibility: visible; }
 .about { margin-bottom: 16px; font-size: 18px; }
 
 /* Footer */
@@ -168,6 +171,13 @@ main h1:focus { outline: none; }
 
 @media (max-width: 760px) {
   .wrap { padding-left: 20px; padding-right: 20px; }
+  .site-header .wrap { padding-left: 12px; padding-right: 12px; }
+  .brand { padding: 0 8px; }
+  nav { width: 100%; flex-wrap: nowrap; gap: 4px; }
+  nav a {
+    flex: 1 1 auto; justify-content: center; padding: 0 2px; border-width: 1px;
+    font-size: clamp(10px, 3.3vw, 15px); white-space: nowrap;
+  }
   .skills { grid-template-columns: minmax(0, 1fr); }
   main { padding-top: 32px !important; }
   .intro h1 { font-size: 42px; }
